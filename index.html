@@ -1,0 +1,57 @@
+import { useEffect, useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { motion } from "framer-motion";
+
+export default function AnniversarySite() { const [showMessage, setShowMessage] = useState(false);
+
+useEffect(() => { const interval = setInterval(() => { setShowMessage(true); }, 500); return () => clearInterval(interval); }, []);
+
+const message = ` My Love,
+
+Today is not just another day on the calendar — it’s a reminder of the moment everything changed for me five months ago. Since the day we got together, life has felt softer, brighter, and more meaningful in ways I didn’t even know were possible.
+
+You became my favorite thought in the morning and my calm at night. Even on the hardest days, just knowing you exist in my life makes everything feel lighter. I never believed that someone could make such a difference in my world just by being themselves, but you did.
+
+I love the way you smile — it stays in my head longer than it should. I love how you talk, how you care, how you notice small things that others ignore. Most of all, I love how real you are with me. No pretending, no masks — just you.
+
+If I had to choose one thing I’m most grateful for, it would be meeting you. Not because life was empty before, but because you added something I didn’t know I needed.
+
+I don’t know what the future holds, but I know this: whatever happens, you will always be a meaningful part of my story. And I will always appreciate every memory we’ve created so far — even the small, ordinary moments that somehow feel special when they’re with you.
+
+Thank you for these 5 months. They’ve been some of the best pages in my life so far.
+
+Happy 5 months anniversary ❤️ `;
+
+return ( <div className="min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-red-200 flex flex-col items-center justify-center p-6"> <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl md:text-6xl font-bold text-center text-pink-700 mb-6" > Happy 5 Months ❤️ </motion.h1>
+
+<motion.p
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ delay: 0.5 }}
+    className="text-center text-gray-700 mb-8 max-w-xl"
+  >
+    A small celebration of something that means a lot.
+  </motion.p>
+
+  <Button onClick={() => setShowMessage(!showMessage)} className="mb-6">
+    {showMessage ? "Hide Message" : "Read My Message"}
+  </Button>
+
+  {showMessage && (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="w-full max-w-2xl"
+    >
+      <Card className="bg-white/80 backdrop-blur-md shadow-2xl rounded-2xl">
+        <CardContent className="p-6 whitespace-pre-line text-gray-800 leading-relaxed">
+          {message}
+        </CardContent>
+      </Card>
+    </motion.div>
+  )}
+
+  <div className="absolute bottom-4 text-xs text-gray-500">
+    Made with love ✨
+  </div>
+</div>
+
+); }
